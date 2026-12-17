@@ -16,7 +16,7 @@ Saqi is a soil stake anyone can build for about AED 40 (ESP32-C3 board, three ca
 
 Each morning the app gives minutes per block, worked out offline. It uses FAO-56 crop water use from the forecast, corrected by the soil: if water reached 90 cm after a watering, it went below the roots and the next waterings are cut. Salt is washed down by one planned flush at most weekly, instead of over-watering every day. Advice is spoken in English, Arabic, Malayalam, Hindi or Tagalog. The owner gets a WhatsApp report.
 
-Tested: _fill in: who (role), what they did, what they said, what changed_. On a simulated Liwa date farm (real coordinates, real weather), watering by habit drained past the roots 7 times in 7; following Saqi, 2 in 8, with 23–47% less water. This is a simulation and is labelled as one.
+Tested: _fill in: who (role), what they did, what they said, what changed_. On a simulated Liwa date farm (real coordinates, real weather), watering by habit drained past the roots 13 times in 14; following Saqi, 4 in 16, with 22–42% less water. This is a simulation and is labelled as one.
 
 What exists: EAD maps salinity across the region; ADAFSA's smart meters measure how much a farm uses. Saqi shows where the water goes and changes what happens at the pump the next morning, at about 1/20th of the cost of a commercial probe. Open source: app, firmware, hardware.
 

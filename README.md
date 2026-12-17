@@ -73,8 +73,10 @@ See [docs/testing.md](docs/testing.md) for who tested Saqi, what happened and wh
 
   | Block | Before Saqi: waterings drained past 90 cm | With Saqi | Water against the habit |
   |---|---|---|---|
-  | A: 120 palms, flood | 7 of 7 | 2 of 8 | 47% less |
-  | B: 80 palms, bubbler | 7 of 7 | 2 of 8 | 23% less |
+  | A: 120 palms, flood | 7 of 7 | 2 of 8 | 42% less |
+  | B: 80 palms, bubbler | 6 of 7 | 2 of 8 | 22% less |
+
+  Root-zone salt rises between salt flushes and drops back after each one, to within about 10% of its level under the old habit.
  The model's assumptions are in [public/js/sim.js](public/js/sim.js).
 - **Field test:** stakes built from the parts list and tested in Dubai (see [docs/testing.md](docs/testing.md)). The same build works on an Al Dhafra farm.
 

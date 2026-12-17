@@ -45,7 +45,7 @@ export const RULES = {
 	raiseFactor: 1.1,
 	kMin: 0.5,
 	kMax: 1.4,
-	flushDebtMm: 20, // flush salt once this much leaching water is owed
+	flushDebtMm: 10, // flush salt once this much leaching water is owed (mm)
 	salinityRise: 0.25, // or once root-zone salinity is 25% above its baseline
 	flushMinDays: 7, // never flush more often than this
 };
@@ -281,8 +281,8 @@ export function adviseBlock(block, state, now = Date.now()) {
 	if (action === "water" && lr > 0 && flushRested && (debtMm >= RULES.flushDebtMm || salinityRising)) {
 		action = "flush";
 		// the flush adds the owed leaching water on top of today's need, capped
-		// so one watering is never more than double a normal one
-		flushMm = Math.min(Math.max(debtMm, RULES.flushDebtMm / 2) / eff, grossMm);
+		// so one watering is never more than three normal ones
+		flushMm = Math.min(Math.max(debtMm, RULES.flushDebtMm) / eff, 2 * grossMm);
 		reasons.unshift({ key: salinityRising ? "r_salt_rising" : "r_salt_due" });
 	}
 

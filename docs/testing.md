@@ -59,7 +59,9 @@ From `npm run evidence`: the simulated Liwa farm, run on the real Open-Meteo wea
 
 | Block | Before Saqi (7 days, watering by habit) | With Saqi (7 days) |
 |---|---|---|
-| A: 120 date palms, flood | 7 of 7 waterings drained past 90 cm | 2 of 8 drained; 47% less water (332 m³) |
-| B: 80 date palms, bubbler | 7 of 7 waterings drained past 90 cm | 2 of 8 drained; 23% less water (66 m³) |
+| A: 120 date palms, flood | 7 of 7 waterings drained past 90 cm | 2 of 8 drained; 42% less water (298 m³) |
+| B: 80 date palms, bubbler | 6 of 7 waterings drained past 90 cm | 2 of 8 drained; 22% less water (64 m³) |
+
+Root-zone salt (conductivity per unit of wetness at 50 cm) rises between salt flushes and drops back after each one, to within about 10% of its level under the old habit.
 
 These are simulation results, not field measurements. They show the logic working on real weather and a standard sand model; the field test above is what measures it.

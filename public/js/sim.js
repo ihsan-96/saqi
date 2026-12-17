@@ -62,8 +62,11 @@ function simulateBlock(s, block, start, now) {
 	let seq = 0;
 	let pseq = 0;
 	const stakeRecs = s.records[block.stakeId];
-	for (let day = 0; start + day * DAY < now; day++) {
+	// 21 days of spin-up by habit first, so the soil's salt is at its usual
+	// level when the record starts
+	for (let day = -21; start + day * DAY < now; day++) {
 		const dayStart = start + day * DAY;
+		const record = day >= 0;
 		const waterAt = dayStart + 6 * 3600000 + rand(-900000, 900000);
 		let minutes;
 		let flush = false;
@@ -83,8 +86,8 @@ function simulateBlock(s, block, start, now) {
 				watered = true;
 				const depth = (minutes * block.flowLpm) / (area * share); // mm in the wet zone
 				addWater(theta, salt, depth);
-				if (block.pumpId) s.records[block.pumpId].push({ seq: pseq++, t: waterAt, minutes });
-				s.log.push({ type: "done", blockId: block.id, t: waterAt + 60000, minutes, flush });
+				if (record && block.pumpId) s.records[block.pumpId].push({ seq: pseq++, t: waterAt, minutes });
+				if (record) s.log.push({ type: "done", blockId: block.id, t: waterAt + 60000, minutes, flush });
 			}
 			// evaporation and uptake, daytime only
 			const h = new Date(t).getHours();
@@ -99,7 +102,7 @@ function simulateBlock(s, block, start, now) {
 				}
 			}
 			drainStep(theta, salt);
-			stakeRecs.push(reading(seq++, t, theta, salt));
+			if (record) stakeRecs.push(reading(seq++, t, theta, salt));
 		}
 	}
 }

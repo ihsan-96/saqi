@@ -75,6 +75,36 @@ function speak(text) {
 	speechSynthesis.speak(u);
 }
 
+
+/** In-page dialog (instead of the browser's confirm/prompt). Resolves to
+ * true/false, or to the typed value when `input` is given (null if cancelled). */
+function ask(text, { input = null, value = "", ok = T("ok"), cancel = T("cancel") } = {}) {
+	return new Promise((resolve) => {
+		const el = document.getElementById("sheet");
+		el.innerHTML = `<div class="sheet-bg"></div><form class="sheet" role="dialog" aria-modal="true">
+			<p>${esc(text)}</p>
+			${input ? `<input name="v" inputmode="${input}" value="${esc(value)}" autofocus>` : ""}
+			<div class="row gap"><button type="button" data-no>${esc(cancel)}</button><button class="primary">${esc(ok)}</button></div>
+		</form>`;
+		const form = el.querySelector("form");
+		const done = (v) => {
+			el.innerHTML = "";
+			resolve(v);
+		};
+		form.addEventListener("submit", (e) => {
+			e.preventDefault();
+			e.stopPropagation();
+			done(input ? form.v.value : true);
+		});
+		el.querySelector("[data-no]").addEventListener("click", (e) => {
+			e.stopPropagation();
+			done(input ? null : false);
+		});
+		el.querySelector(".sheet-bg").addEventListener("click", () => done(input ? null : false));
+		form.v?.focus();
+	});
+}
+
 // ---------- screens ----------
 
 function render() {
@@ -355,7 +385,7 @@ async function syncNode() {
 		const info = await session.info();
 		let dev = state.devices[info.id];
 		if (!dev) {
-			const isPump = confirmKind(info);
+			const isPump = await ask(T("ask_is_pump_q", { name: info.id }), { ok: T("kind_pump"), cancel: T("kind_stake") });
 			if (isPump !== null && (isPump ? "pump" : "stake") !== info.kind) {
 				await session.send(isPump ? "K2" : "K1");
 				flash(T("kind_set_press_again"));
@@ -389,11 +419,6 @@ async function syncNode() {
 	}
 }
 
-function confirmKind(info) {
-	// a new node: ask once whether it is on a pump or in the soil
-	return window.confirm(T("ask_is_pump", { name: info.id }));
-}
-
 async function calibrate(devId, which) {
 	const dev = state.devices[devId];
 	let session;
@@ -407,7 +432,7 @@ async function calibrate(devId, which) {
 		if (which === "dry" || which === "wet") {
 			for (const [k, v] of [["m25", r.a], ["m50", r.b], ["m90", r.c]]) dev.cal[k] = { ...(dev.cal[k] || { dry: 2800, wet: 1250 }), [which]: v };
 		} else {
-			const pen = Number(prompt(T("cal_salt_ask")));
+			const pen = Number(await ask(T("cal_salt_ask"), { input: "numeric" }));
 			if (pen > 0 && r.ecMv > 0 && r.ecMv < 3295) {
 				const rSoil = (1000 * r.ecMv) / (3300 - r.ecMv);
 				dev.cal.ec = { cell: pen / (1e6 / rSoil) };
@@ -509,7 +534,7 @@ document.addEventListener("click", async (e) => {
 	if (d.speak) return speak(d.speak);
 	if (d.done) {
 		const b = state.blocks.find((x) => x.id === d.done);
-		const n = Number(prompt(T("done_ask", { b: b.name }), d.min || ""));
+		const n = Number(await ask(T("done_ask", { b: b.name }), { input: "numeric", value: d.min || "" }));
 		if (!n) return;
 		state.log.push({ type: "done", blockId: b.id, t: Date.now(), minutes: n, flush: !!d.flush });
 		persist();
@@ -517,7 +542,7 @@ document.addEventListener("click", async (e) => {
 	}
 	if (d.cal) return calibrate(d.dev, d.cal);
 	if (d.forget) {
-		if (!confirm(T("forget_ask"))) return;
+		if (!(await ask(T("forget_ask")))) return;
 		delete state.devices[d.forget];
 		delete state.records[d.forget];
 		for (const b of state.blocks) {
@@ -528,7 +553,7 @@ document.addEventListener("click", async (e) => {
 		return render();
 	}
 	if (d.delBlock) {
-		if (!confirm(T("delete_ask"))) return;
+		if (!(await ask(T("delete_ask")))) return;
 		state.blocks = state.blocks.filter((b) => b.id !== d.delBlock);
 		persist();
 		return go("farm");
@@ -545,7 +570,7 @@ document.addEventListener("click", async (e) => {
 			return go("today");
 		}
 		case "leave-demo":
-			if (!confirm(T("demo_leave_ask"))) return;
+			if (!(await ask(T("demo_leave_ask")))) return;
 			state = { ...emptyState(), lang: L() };
 			persist();
 			return go("today");
@@ -567,7 +592,7 @@ document.addEventListener("click", async (e) => {
 			return;
 		}
 		case "reset":
-			if (!confirm(T("reset_ask"))) return;
+			if (!(await ask(T("reset_ask")))) return;
 			state = { ...emptyState(), lang: L() };
 			persist();
 			return go("today");
@@ -625,5 +650,10 @@ document.addEventListener("submit", (e) => {
 window.addEventListener("online", updateWeather);
 if ("speechSynthesis" in window) speechSynthesis.getVoices();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+// an old demo farm would show stale readings: rebuild it
+if (state.farm.demo && Date.now() - (state.farm.demoCreated ?? 0) > 12 * 3600000) {
+	state = demoState(L(), state.weather?.lat === 23.135 ? state.weather : null);
+	persist();
+}
 render();
 updateWeather();

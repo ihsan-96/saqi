@@ -19,6 +19,9 @@ export function t(lang, key, vars = {}) {
 
 const STR = {
 	en: {
+		ok: "OK",
+		cancel: "Cancel",
+		ask_is_pump_q: "New sensor {name}. Where is it?",
 		demo_farm: "Demo farm, Liwa",
 		demo_block: "Block {x}",
 		tagline: "Water the roots, not the groundwater.",
@@ -180,6 +183,9 @@ const STR = {
 	},
 
 	ar: {
+		ok: "موافق",
+		cancel: "إلغاء",
+		ask_is_pump_q: "حساس جديد {name}. أين هو؟",
 		demo_farm: "مزرعة تجريبية، ليوا",
 		demo_block: "القطعة {x}",
 		tagline: "اسقِ الجذور، لا المياه الجوفية.",
@@ -341,6 +347,9 @@ const STR = {
 	},
 
 	ml: {
+		ok: "ശരി",
+		cancel: "റദ്ദാക്കുക",
+		ask_is_pump_q: "പുതിയ സെൻസർ {name}. ഇത് എവിടെയാണ്?",
 		demo_farm: "ഡെമോ തോട്ടം, ലിവ",
 		demo_block: "ഭാഗം {x}",
 		tagline: "വെള്ളം വേരുകൾക്ക്, ഭൂഗർഭജലത്തിലേക്കല്ല.",
@@ -502,6 +511,9 @@ const STR = {
 	},
 
 	hi: {
+		ok: "ठीक है",
+		cancel: "रद्द करें",
+		ask_is_pump_q: "नया सेंसर {name}। यह कहाँ लगा है?",
 		demo_farm: "डेमो खेत, लिवा",
 		demo_block: "हिस्सा {x}",
 		tagline: "पानी जड़ों को दें, भूजल को नहीं।",
@@ -663,6 +675,9 @@ const STR = {
 	},
 
 	tl: {
+		ok: "OK",
+		cancel: "Kanselahin",
+		ask_is_pump_q: "Bagong sensor {name}. Nasaan ito?",
 		demo_farm: "Demo farm, Liwa",
 		demo_block: "Bahagi {x}",
 		tagline: "Diligan ang ugat, hindi ang tubig sa ilalim ng lupa.",

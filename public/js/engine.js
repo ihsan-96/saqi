@@ -252,10 +252,13 @@ export function adviseBlock(block, state, now = Date.now()) {
 	const debtMm = ((et0Avg(state.weather, lastWash, now) * crop.kc * lr) / (1 - lr)) * daysSinceWash;
 	const salinityRising = isSalinityRising(series, now, block.ecBaseline);
 
-	// is today a watering day?
-	const last = [...waterings].reverse()[0];
-	const daysSinceWater = last ? (startOfDay(now) - startOfDay(last.start)) / DAY : Infinity;
-	const latest = series.at(-1);
+	// is today a watering day? Judge from the state before today's first
+	// watering, so the advice stays the same after the worker taps Done.
+	const today0 = startOfDay(now);
+	const firstToday = waterings.find((w) => w.start >= today0)?.start ?? Infinity;
+	const last = [...waterings].reverse().find((w) => w.start < today0);
+	const daysSinceWater = last ? (today0 - startOfDay(last.start)) / DAY : Infinity;
+	const latest = [...series].reverse().find((r) => r.t < Math.min(now, firstToday)) ?? series.at(-1);
 	const fresh = latest && now - latest.t < 2 * DAY;
 
 	let action = "water";

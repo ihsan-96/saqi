@@ -35,6 +35,7 @@ export function demoState(lang, weather) {
 		wellUnit: "us",
 		adviceSince: start + 7 * DAY,
 		demo: true,
+		demoCreated: now,
 	};
 	s.blocks = [
 		{ id: "bA", name: t(lang, "demo_block", { x: "A" }), crop: "date_palm", method: "flood", plants: 120, spacing: 8, flowLpm: 600, usualMin: 150, usualEvery: 1, every: 1, stakeId: "sq-demo-a", pumpId: "sq-demo-p", created: start },

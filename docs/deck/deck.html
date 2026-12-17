@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Saqi · pitch deck</title>
+<style>
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #222; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #1d2422; }
+.slide {
+	width: 1280px; height: 720px; position: relative; overflow: hidden;
+	background: #f6f4ee; padding: 64px 80px; margin: 0 auto 24px; page-break-after: always; break-after: page;
+}
+@media print { body { background: none; } .slide { margin: 0; } }
+.slide.dark { background: #0f5f4a; color: #f6f4ee; }
+.kicker { text-transform: uppercase; letter-spacing: 0.14em; font-size: 15px; font-weight: 700; color: #0f5f4a; }
+.dark .kicker { color: #9fd8c0; }
+h1 { font-size: 64px; line-height: 1.05; margin: 16px 0 0; letter-spacing: -0.02em; }
+h2 { font-size: 44px; line-height: 1.1; margin: 14px 0 0; letter-spacing: -0.01em; max-width: 1050px; }
+p.lead { font-size: 24px; line-height: 1.45; max-width: 980px; color: #3c4744; }
+.dark p.lead { color: #d7ebe2; }
+.foot { position: absolute; left: 80px; right: 80px; bottom: 32px; display: flex; justify-content: space-between; font-size: 13px; color: #7a8582; }
+.dark .foot { color: #9fd8c0; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 36px; }
+.cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 36px; }
+.card { background: #fff; border-radius: 18px; padding: 26px 28px; border: 1px solid #e2ddd0; }
+.card h3 { margin: 0 0 8px; font-size: 22px; }
+.card p { margin: 0; font-size: 18px; line-height: 1.45; color: #4a5552; }
+.big { font-size: 76px; font-weight: 800; line-height: 1; color: #0f5f4a; letter-spacing: -0.03em; }
+.dark .big { color: #fff; }
+.label { font-size: 18px; color: #5f6b67; margin-top: 8px; line-height: 1.35; }
+.dark .label { color: #d7ebe2; }
+ul.clean { list-style: none; padding: 0; margin: 0; }
+ul.clean li { font-size: 21px; line-height: 1.45; padding: 10px 0; border-bottom: 1px solid #e2ddd0; }
+table { border-collapse: collapse; width: 100%; font-size: 19px; margin-top: 28px; }
+th, td { text-align: left; padding: 13px 14px; border-bottom: 1px solid #e2ddd0; vertical-align: top; }
+th { font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; color: #5f6b67; }
+td.us { background: #e3efe9; font-weight: 600; }
+.tag { display: inline-block; background: #fbf1dc; color: #8a5a00; border-radius: 99px; padding: 4px 12px; font-size: 14px; font-weight: 700; }
+.logo { font-size: 30px; font-weight: 800; }
+.ar { font-weight: 600; opacity: 0.75; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide dark">
+	<div class="logo">💧 Saqi <span class="ar">ساقي</span></div>
+	<h1 style="font-size:88px;margin-top:120px;max-width:1000px">Water the roots, not the groundwater.</h1>
+	<p class="lead" style="margin-top:28px">A soil sensor anyone can build for about AED 40, and a free phone app that tells the person at the pump how long to water today. No internet, no SIM, in their own language.</p>
+	<div class="foot"><span>Tatweer Hackathon Edition 2 · Track 1: Environment · Al Dhafra</span><span>github.com/ihsan-96/saqi · saqi.madiyan.workers.dev</span></div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+	<div class="kicker">What we protect</div>
+	<h2>Al Dhafra's groundwater and the soil that grows its date palms are both running out.</h2>
+	<div class="cols3">
+		<div><div class="big">#1</div><div class="label">Farms are the largest users of groundwater in Abu Dhabi emirate.</div></div>
+		<div><div class="big">60%</div><div class="label">of surface soil samples in the region are very saline. Salt costs date palms about half their yield.</div></div>
+		<div><div class="big">8,000</div><div class="label">farms abandoned, largely to salt and falling water (EAD / FAO).</div></div>
+	</div>
+	<p class="lead" style="margin-top:44px">Watering more "to be safe" pumps more groundwater, and brackish well water leaves more salt in the roots.</p>
+	<div class="foot"><span>Saqi</span><span>2</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+	<div class="kicker">Where the decision is made</div>
+	<h2>Every morning, one person at the pump decides how long to water. Nobody can see under the sand.</h2>
+	<div class="cols" style="align-items:center">
+		<ul class="clean">
+			<li>Most farms water by <b>habit or a fixed timer</b>, the same in December as in July.</li>
+			<li>On a sandy farm, water beyond what the roots can hold <b>drains straight down</b>: lost, and it carries salt with it.</li>
+			<li>The worker often speaks <b>Malayalam, Hindi, Urdu or Tagalog</b>. Advice in reports and dashboards never reaches them.</li>
+		</ul>
+		<svg viewBox="0 0 460 380" width="460" height="380" aria-label="Soil cross-section with sensors at three depths">
+			<rect x="0" y="40" width="460" height="340" fill="#e8dcc0"/>
+			<rect x="0" y="40" width="460" height="110" fill="#d9c79f"/>
+			<rect x="0" y="150" width="460" height="110" fill="#ccb68a"/>
+			<rect x="0" y="260" width="460" height="120" fill="#bfa577"/>
+			<path d="M120 40 C110 0 150 -10 160 20 M120 40 L120 0" stroke="#0f5f4a" stroke-width="10" fill="none"/>
+			<path d="M120 40 C100 90 80 140 70 210 M120 40 C140 100 170 150 190 200 M120 40 L120 230" stroke="#6b4a2b" stroke-width="4" fill="none"/>
+			<rect x="300" y="10" width="20" height="330" fill="#fff" stroke="#999"/>
+			<rect x="292" y="0" width="36" height="26" rx="4" fill="#0f5f4a"/>
+			<g font-size="16" font-family="Helvetica" fill="#1d2422">
+				<circle cx="310" cy="95" r="9" fill="#6fb3e0"/><text x="330" y="100">25 cm</text>
+				<circle cx="310" cy="205" r="9" fill="#1f6fb2"/><text x="330" y="210">50 cm · salt</text>
+				<circle cx="310" cy="315" r="9" fill="#0b2f5c"/><text x="330" y="320">90 cm</text>
+			</g>
+			<path d="M220 60 L220 360" stroke="#1f6fb2" stroke-width="6" stroke-dasharray="10 10"/>
+			<path d="M208 345 L220 365 L232 345" fill="#1f6fb2"/>
+			<text x="140" y="372" font-size="15" font-family="Helvetica" fill="#a3261b" font-weight="700">water lost below the roots</text>
+		</svg>
+	</div>
+	<div class="foot"><span>Saqi</span><span>3</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+	<div class="kicker">How Saqi works</div>
+	<h2>Sense below the roots. Decide on the phone. Speak to the worker.</h2>
+	<div class="cols3">
+		<div class="card"><h3>1 · Soil stake</h3><p>Moisture at 25, 50 and 90 cm, salinity and temperature, every 30 minutes. Stores 60 days. A pump tag logs real pumping minutes by vibration.</p></div>
+		<div class="card"><h3>2 · Worker's phone</h3><p>Press the stake's button, tap Sync: readings arrive over Bluetooth. The app works out today's minutes per block, offline, from the FAO-56 method, the weather and the soil.</p></div>
+		<div class="card"><h3>3 · Spoken advice</h3><p>"Block A: water for 65 minutes." In English, Arabic, Malayalam, Hindi or Tagalog, read aloud. The owner gets a weekly report on WhatsApp.</p></div>
+	</div>
+	<ul class="clean" style="margin-top:30px">
+		<li><b>Water reached 90 cm?</b> It went below the roots: the next waterings are cut by 15%, until it stops.</li>
+		<li><b>Salt rising?</b> One planned flush watering, at most weekly, instead of over-watering every day.</li>
+	</ul>
+	<div class="foot"><span>Saqi</span><span>4</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide dark">
+	<div class="kicker">Evidence</div>
+	<h2>On a simulated Liwa date farm with real weather, the waste stops in the first week.</h2>
+	<div class="cols3" style="margin-top:48px">
+		<div><div class="big">7 / 7</div><div class="label">waterings by habit drained past 90 cm in the week before Saqi (flood block)</div></div>
+		<div><div class="big">0 / 3</div><div class="label">drained once the farm followed Saqi</div></div>
+		<div><div class="big">31%</div><div class="label">less water pumped than the old habit</div></div>
+	</div>
+	<p class="lead" style="margin-top:44px">Simulation on Liwa coordinates (23.135 N, 53.78 E), Open-Meteo weather of 7–17 Dec 2026, three-layer sand model; open in the repo. Field test of the DIY stake: see docs/testing.md.</p>
+	<div class="foot"><span>Saqi</span><span>5</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+	<div class="kicker">Built to be copied</div>
+	<h2>Common parts, one firmware, no running cost. A school in Madinat Zayed could build them.</h2>
+	<table>
+		<tr><th></th><th>Saqi</th><th>Commercial multi-depth probe</th></tr>
+		<tr><td>Sensor cost</td><td class="us">≈ AED 40 per stake (bulk), AED 190 from UAE shops today</td><td>thousands of dirhams per probe</td></tr>
+		<tr><td>Connectivity</td><td class="us">Bluetooth to the worker's own phone</td><td>SIM or gateway, monthly fee</td></tr>
+		<tr><td>Running cost</td><td class="us">zero</td><td>subscription</td></tr>
+		<tr><td>Who it speaks to</td><td class="us">the worker at the pump, in 5 languages, aloud</td><td>an agronomist, in English, on a dashboard</td></tr>
+		<tr><td>Repair</td><td class="us">ESP32 board, capacitive sensors, two stainless bolts, Ethernet cable</td><td>vendor only</td></tr>
+	</table>
+	<div class="foot"><span>Saqi</span><span>6</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+	<div class="kicker">What exists, and how Saqi is different</div>
+	<h2>Others map the problem or meter the water. Saqi changes what happens at the pump tomorrow morning.</h2>
+	<table>
+		<tr><th>Already exists</th><th>What it does</th><th>What Saqi adds</th></tr>
+		<tr><td>EAD salinity mapping</td><td>Satellite, drone and AI maps across the region</td><td class="us">One block of one farm, turned into today's action</td></tr>
+		<tr><td>ADAFSA smart meters (80 farms, Al Wathba)</td><td>How much water a farm uses</td><td class="us">Where the water goes: below the roots or not</td></tr>
+		<tr><td>Irrigation controllers</td><td>Automate valves on modern farms</td><td class="us">Works with any pump and any worker, for AED 150 a farm</td></tr>
+		<tr><td>FAO-56 calculators</td><td>A number from weather alone</td><td class="us">Corrected every day by the farm's own soil, salt flushed on purpose</td></tr>
+	</table>
+	<div class="foot"><span>Saqi</span><span>7</span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide dark">
+	<div class="kicker">Next</div>
+	<h2>From a Dubai bench test to five Liwa farms this season.</h2>
+	<div class="cols" style="margin-top:40px">
+		<ul class="clean" style="color:#f6f4ee">
+			<li style="border-color:#2f7a64"><b>January:</b> stakes on 5 farms in Liwa and Madinat Zayed, one pump tag each; 4 weeks of measured pumping before and after.</li>
+			<li style="border-color:#2f7a64"><b>Spring:</b> local assembly with a school or workshop; owner reports to ADAFSA extension officers.</li>
+			<li style="border-color:#2f7a64"><b>Summer:</b> the test that matters, at peak demand.</li>
+		</ul>
+		<div>
+			<div class="big">AED 150</div><div class="label">per farm at bulk prices, with no running cost. The pumping energy saved pays for it within weeks.</div>
+			<p class="lead" style="margin-top:36px">Open source (MIT): app, firmware and hardware. Nobody depends on us to keep it running.</p>
+		</div>
+	</div>
+	<div class="foot"><span>github.com/ihsan-96/saqi</span><span>saqi.madiyan.workers.dev</span></div>
+</section>
+
+</body>
+</html>

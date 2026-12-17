@@ -69,7 +69,13 @@ One sketch runs on every node, and the app sets whether a node is a soil stake o
 See [docs/testing.md](docs/testing.md) for who tested Saqi, what happened and what we learned.
 
 - **Working core:** the web app (advice, Bluetooth sync, calibration, reports, 5 languages, offline) and the node firmware, as described above.
-- **Simulation on real Al Dhafra data:** the demo farm is a simulation on real Liwa coordinates (23.135 N, 53.78 E) with real weather from Open-Meteo. A three-layer sand model makes the soil readings. In the demo, the farm waters by habit for 7 days: on the flood-irrigated block, every one of those waterings drains past 90 cm. Then it follows Saqi: on that block water use falls by about a third, and no ordinary watering drains past the roots. The model's assumptions are in [public/js/sim.js](public/js/sim.js).
+- **Simulation on real Al Dhafra data:** the demo farm is a simulation on real Liwa coordinates (23.135 N, 53.78 E) with real weather from Open-Meteo. A three-layer sand model makes the soil readings. In the demo, the farm waters by habit for 7 days, then follows Saqi for 7. Reproduce it with `npm run evidence` (weather saved on 17 Dec 2026):
+
+  | Block | Before Saqi: waterings drained past 90 cm | With Saqi | Water against the habit |
+  |---|---|---|---|
+  | A: 120 palms, flood | 7 of 7 | 2 of 8 | 47% less |
+  | B: 80 palms, bubbler | 7 of 7 | 2 of 8 | 23% less |
+ The model's assumptions are in [public/js/sim.js](public/js/sim.js).
 - **Field test:** stakes built from the parts list and tested in Dubai (see [docs/testing.md](docs/testing.md)). The same build works on an Al Dhafra farm.
 
 ## Sustainability

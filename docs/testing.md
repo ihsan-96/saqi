@@ -55,11 +55,11 @@ Each tester tried the app themselves (the demo farm, or a real stake), then gave
 
 ## 5. Simulation results (demo farm)
 
-From `npm test` and the app's Report tab, on the simulated Liwa farm with the real weather of 7–17 December 2026:
+From `npm run evidence`: the simulated Liwa farm, run on the real Open-Meteo weather of 3–17 December 2026 (saved in `test/liwa-weather-2026-12-17.json`):
 
-| Block | Before Saqi (7 days, watering by habit) | With Saqi (3 days) |
+| Block | Before Saqi (7 days, watering by habit) | With Saqi (7 days) |
 |---|---|---|
-| A: 120 date palms, flood | 7 of 7 waterings drained past 90 cm | 0 of 3 drained; about 31% less water |
-| B: 80 date palms, bubbler | 3 of 7 waterings drained past 90 cm | 0 of 3 drained; habit was already close to need |
+| A: 120 date palms, flood | 7 of 7 waterings drained past 90 cm | 2 of 8 drained; 47% less water (332 m³) |
+| B: 80 date palms, bubbler | 7 of 7 waterings drained past 90 cm | 2 of 8 drained; 23% less water (66 m³) |
 
 These are simulation results, not field measurements. They show the logic working on real weather and a standard sand model; the field test above is what measures it.

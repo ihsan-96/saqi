@@ -21,10 +21,10 @@ const DEFAULT_CAL = { dry: 2800, wet: 1250 };
 // sits in that wet zone, so depths and uptake there are higher than the block average.
 const WET_SHARE = { flood: 0.25, bubbler: 0.2, drip: 0.15, sprinkler: 1 };
 
-export function demoState(lang, weather) {
+export function demoState(lang, weather, now = Date.now()) {
+	seed = 42;
 	const s = emptyState();
-	const now = Date.now();
-	const start = startOfDay(now) - 10 * DAY;
+	const start = startOfDay(now) - 14 * DAY;
 	s.lang = lang;
 	s.weather = weather;
 	s.farm = {
@@ -39,7 +39,7 @@ export function demoState(lang, weather) {
 	};
 	s.blocks = [
 		{ id: "bA", name: t(lang, "demo_block", { x: "A" }), crop: "date_palm", method: "flood", plants: 120, spacing: 8, flowLpm: 600, usualMin: 150, usualEvery: 1, every: 1, stakeId: "sq-demo-a", pumpId: "sq-demo-p", created: start },
-		{ id: "bB", name: t(lang, "demo_block", { x: "B" }), crop: "date_palm", method: "bubbler", plants: 80, spacing: 8, flowLpm: 300, usualMin: 100, usualEvery: 1, every: 1, stakeId: "sq-demo-b", pumpId: null, created: start },
+		{ id: "bB", name: t(lang, "demo_block", { x: "B" }), crop: "date_palm", method: "bubbler", plants: 80, spacing: 8, flowLpm: 300, usualMin: 120, usualEvery: 1, every: 1, stakeId: "sq-demo-b", pumpId: null, created: start },
 	];
 	const cal = { m25: DEFAULT_CAL, m50: DEFAULT_CAL, m90: DEFAULT_CAL, ec: { cell: 1 } };
 	s.devices = {
@@ -145,8 +145,11 @@ function reading(seq, t, theta, salt) {
 	return { seq, t, m25: raw(theta[0]), m50: raw(theta[1]), m90: raw(theta[2]), ecMv, tempC: 23 + rand(-0.5, 0.5) };
 }
 
+// seeded noise, so every tester sees the same demo story
+let seed = 42;
 function rand(a, b) {
-	return a + Math.random() * (b - a);
+	seed = (seed * 1664525 + 1013904223) % 4294967296;
+	return a + (seed / 4294967296) * (b - a);
 }
 
 function startOfDay(t) {

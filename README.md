@@ -8,7 +8,7 @@ Tatweer Hackathon Edition 2 · Track 1: Environment · Al Dhafra
 
 - **Try it:** [saqi.madiyan.workers.dev](https://saqi.madiyan.workers.dev). Open it on a phone and tap "Try the demo farm".
 - **Build the sensor:** [hardware/build-guide.md](hardware/build-guide.md) · [parts list](hardware/parts-list.md) · [wiring](hardware/wiring.md)
-- **Firmware:** [firmware/saqi_node](firmware/saqi_node/saqi_node.ino)
+- **Firmware:** [firmware/saqi_node](firmware/saqi_node/saqi_node.ino) · load it onto a board from the browser: [saqi.madiyan.workers.dev/flash.html](https://saqi.madiyan.workers.dev/flash.html)
 - **Short app walkthrough (silent, 1 min):** [docs/demo-app.mp4](docs/demo-app.mp4)
 
 ## What we protect, and what threatens it

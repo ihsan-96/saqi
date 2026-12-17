@@ -27,8 +27,12 @@ About 2 hours for the first one, under an hour after that. Parts and prices: [pa
 
 ## 4. Load the firmware (once)
 
+**Easiest:** open [saqi.madiyan.workers.dev/flash.html](https://saqi.madiyan.workers.dev/flash.html) in Chrome or Edge on a computer, plug the board in with a USB-C cable and press Install. Nothing to install.
+
+**Or build it yourself:**
+
 1. Install the Arduino IDE (or arduino-cli), add the ESP32 boards (Espressif, version 3.x), and install the libraries **NimBLE-Arduino**, **OneWire** and **DallasTemperature**.
-2. Open `firmware/saqi_node/saqi_node.ino`, choose the board **ESP32C3 Dev Module** with **USB CDC On Boot: Enabled**, and upload over USB-C.
+2. Open `firmware/saqi_node/saqi_node.ino`, choose the board **ESP32C3 Dev Module** with **USB CDC On Boot: Enabled**, and upload over USB-C. Tested to compile with the ESP32 Arduino core 4.0.0 and NimBLE-Arduino 2.6.0.
 3. The blue LED blinks: the node is waiting for a phone.
 
 Every node gets the same firmware. The app sets whether it is a stake or a pump tag.

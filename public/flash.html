@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saqi · load the firmware</title>
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/app.css">
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+</head>
+<body>
+<main>
+	<h1>💧 Load the Saqi firmware</h1>
+	<p class="lead">For a soil stake or a pump tag built on an <b>ESP32-C3 SuperMini</b>. Nothing to install.</p>
+	<ol>
+		<li>Use <b>Chrome or Edge on a computer</b> (Windows, Mac or Linux).</li>
+		<li>Plug the board in with a USB-C data cable.</li>
+		<li>Press <b>Install</b>, choose the board's port, and wait about a minute.</li>
+		<li>When the blue light blinks, open the <a href="/">Saqi app</a> on an Android phone and tap <b>Sensors › Sync a sensor</b>.</li>
+	</ol>
+	<div class="card center">
+		<esp-web-install-button manifest="/firmware/manifest.json">
+			<button slot="activate" class="big primary">Install</button>
+			<span slot="unsupported">This browser can't load firmware. Use Chrome or Edge on a computer.</span>
+			<span slot="not-allowed">This page must be opened over https.</span>
+		</esp-web-install-button>
+	</div>
+	<p class="small muted">If the board isn't found, hold its BOOT button while plugging it in. Every stake and pump tag uses this same firmware; the app sets which one it is. Source: <a href="https://github.com/ihsan-96/saqi/tree/main/firmware/saqi_node">github.com/ihsan-96/saqi</a>.</p>
+</main>
+</body>
+</html>

@@ -239,9 +239,13 @@ void sleepNow() {
 	uint32_t n = nowS();
 	uint32_t wait = nextMeasure > n ? nextMeasure - n : 1;
 	led(false);
-	NimBLEDevice::deinit(true);
+	if (NimBLEDevice::isInitialized()) NimBLEDevice::deinit(true);
 	esp_sleep_enable_timer_wakeup((uint64_t)wait * 1000000ULL);
+#if ESP_ARDUINO_VERSION_MAJOR >= 4
+	esp_sleep_enable_gpio_wakeup_on_hp_periph_powerdown(1ULL << PIN_BTN, ESP_GPIO_WAKEUP_GPIO_LOW);
+#else
 	esp_deep_sleep_enable_gpio_wakeup(1ULL << PIN_BTN, ESP_GPIO_WAKEUP_GPIO_LOW);
+#endif
 	gpio_pullup_en((gpio_num_t)PIN_BTN);
 	esp_deep_sleep_start();
 }
@@ -316,9 +320,13 @@ class CtrlCb : public NimBLECharacteristicCallbacks {
 };
 
 void startBle() {
-	String name = "Saqi-" + NimBLEDevice::getAddress().toString().substring(12);
+	// the address is only known after init, so start with a plain name, then rename
+	NimBLEDevice::init("Saqi");
+	String mac = String(NimBLEDevice::getAddress().toString().c_str());
+	String name = "Saqi-" + mac.substring(12);
 	name.replace(":", "");
-	NimBLEDevice::init(name.c_str());
+	name.toUpperCase();
+	NimBLEDevice::setDeviceName(name.c_str());
 	NimBLEDevice::setMTU(247);
 	NimBLEServer *server = NimBLEDevice::createServer();
 	server->setCallbacks(new ServerCb());

@@ -8,7 +8,7 @@ Names are left out. Each tester is described by their role and how they relate t
 
 | Check | Result |
 |---|---|
-| Firmware compiles for ESP32-C3 | _to fill in_ |
+| Firmware compiles for ESP32-C3 | Yes: ESP32 Arduino core 4.0.0, NimBLE-Arduino 2.6.0; 51% of flash, 7% of RAM (18 Dec) |
 | Stake wakes on the button and the phone finds it | _to fill in_ |
 | Readings sync to the app (number of records) | _to fill in_ |
 | Dry sand / wet sand calibration gives 0 and 100 | _to fill in_ |

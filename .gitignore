@@ -20,3 +20,4 @@ __pycache__/
 *.log
 !.dev.vars.example
 PROGRESS.md
+firmware/saqi_node/build/
